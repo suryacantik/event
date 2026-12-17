@@ -64,6 +64,104 @@
   </script>
 
   <style>
+    /* Dashboard: desktop full-screen dengan kolom proporsional dan font lebih terbaca */
+    @media (min-width: 768px) {
+      body.dashboard-fullscreen { overflow: hidden !important; height: 100vh; }
+      body.dashboard-fullscreen #pageDashboard {
+        position: fixed; inset: 0 0 32px 0; z-index: 20; width: 100vw; height: calc(100dvh - 32px);
+        max-width: none; margin: 0; padding: 12px 18px; display: flex; flex-direction: column;
+        overflow: hidden; box-sizing: border-box;
+      }
+      body.dashboard-fullscreen > footer {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+        height: 32px; padding: 7px 10px; display: flex; align-items: center; justify-content: center;
+        background: #ffffff; border-top: 1px solid #fce7f3; opacity: 1;
+      }
+      body.dashboard-fullscreen > footer p { margin: 0; }
+      body.dashboard-fullscreen #pageDashboard > #dashboardAuthOverlay { z-index: 40; }
+      body.dashboard-fullscreen #pageDashboard > .mb-4 { flex: 0 0 auto; margin-bottom: 8px; }
+      body.dashboard-fullscreen #dashboardTableWrap { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+      body.dashboard-fullscreen #dashboardTableScroller {
+        flex: 1 1 auto; min-height: 0; height: auto; max-height: none;
+        overflow-y: auto; overflow-x: hidden;
+      }
+      body.dashboard-fullscreen #dashboardTableScroller table {
+        width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 12px;
+      }
+      body.dashboard-fullscreen #dashboardTableScroller th,
+      body.dashboard-fullscreen #dashboardTableScroller td {
+        padding: 8px 6px !important; white-space: normal; overflow-wrap: anywhere; line-height: 1.35;
+      }
+      body.dashboard-fullscreen #dashboardTableScroller thead,
+      body.dashboard-fullscreen #dashboardTableScroller thead th {
+        background: #fff1f2 !important; opacity: 1 !important;
+        -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+      }
+      body.dashboard-fullscreen #dashboardTableScroller th {
+        position: sticky; top: 0; z-index: 15; background-color: #fff1f2 !important;
+        box-shadow: 0 1px 0 #fecdd3;
+      }
+      body.dashboard-fullscreen #dashboardTableScroller th:nth-child(1), body.dashboard-fullscreen #dashboardTableScroller td:nth-child(1) { width: 3%; }
+      body.dashboard-fullscreen #dashboardTableScroller th:nth-child(2), body.dashboard-fullscreen #dashboardTableScroller td:nth-child(2) { width: 3%; }
+      body.dashboard-fullscreen #dashboardTableScroller th:nth-child(3), body.dashboard-fullscreen #dashboardTableScroller td:nth-child(3) { width: 7%; }
+      body.dashboard-fullscreen #dashboardTableScroller th:nth-child(4), body.dashboard-fullscreen #dashboardTableScroller td:nth-child(4) { width: 10%; }
+      body.dashboard-fullscreen #dashboardTableScroller th:nth-child(5), body.dashboard-fullscreen #dashboardTableScroller td:nth-child(5) { width: 8%; }
+      body.dashboard-fullscreen #dashboardTableScroller th:nth-child(6), body.dashboard-fullscreen #dashboardTableScroller td:nth-child(6) { width: 6%; }
+      body.dashboard-fullscreen #dashboardTableScroller th:nth-child(7), body.dashboard-fullscreen #dashboardTableScroller td:nth-child(7) { width: 5%; }
+      body.dashboard-fullscreen #dashboardTableScroller th:nth-child(8), body.dashboard-fullscreen #dashboardTableScroller td:nth-child(8) { width: 7%; }
+      body.dashboard-fullscreen #dashboardTableScroller th:nth-child(9), body.dashboard-fullscreen #dashboardTableScroller td:nth-child(9) { width: 8%; }
+      body.dashboard-fullscreen #dashboardTableScroller th:nth-child(10), body.dashboard-fullscreen #dashboardTableScroller td:nth-child(10) { width: 7%; }
+      body.dashboard-fullscreen #dashboardTableScroller th:nth-child(11), body.dashboard-fullscreen #dashboardTableScroller td:nth-child(11) { width: 7%; }
+      body.dashboard-fullscreen #dashboardTableScroller th:nth-child(12), body.dashboard-fullscreen #dashboardTableScroller td:nth-child(12) { width: 8%; }
+      body.dashboard-fullscreen #dashboardTableScroller th:nth-child(13), body.dashboard-fullscreen #dashboardTableScroller td:nth-child(13) { width: 7%; }
+      body.dashboard-fullscreen #dashboardTableScroller th:nth-child(14), body.dashboard-fullscreen #dashboardTableScroller td:nth-child(14) { width: 9%; }
+      body.dashboard-fullscreen #dashboardTableScroller th:nth-child(15), body.dashboard-fullscreen #dashboardTableScroller td:nth-child(15) { width: 5%; }
+    }
+
+    /* Dashboard mobile: setiap peserta menjadi kartu ringkas yang mudah dibaca */
+    @media (max-width: 767px) {
+      body.dashboard-fullscreen { overflow-x: hidden; }
+      body.dashboard-fullscreen #pageDashboard {
+        width: 100%; min-height: 100dvh; padding: 12px 10px 18px; box-sizing: border-box;
+      }
+      body.dashboard-fullscreen #pageDashboard > .mb-4 { margin-bottom: 10px; }
+      body.dashboard-fullscreen #dashboardSearch { height: 44px; font-size: 13px; }
+      body.dashboard-fullscreen #dashboardTableWrap { width: 100%; overflow: visible; }
+      body.dashboard-fullscreen #dashboardTableScroller {
+        width: 100%; max-height: 72dvh; overflow-x: hidden; overflow-y: auto;
+      }
+      body.dashboard-fullscreen #dashboardTableScroller table { display: block; width: 100%; font-size: 12px; }
+      body.dashboard-fullscreen #dashboardTableScroller thead { display: none; }
+      body.dashboard-fullscreen #dashboardTableScroller tbody { display: block; width: 100%; }
+      body.dashboard-fullscreen #dashboardTableScroller tbody tr {
+        display: block; width: 100%; margin: 0 0 10px; padding: 8px 10px;
+        background: #fff; border: 1px solid #ffe4e6; border-radius: 14px;
+        box-shadow: 0 2px 8px rgba(15,23,42,.04); box-sizing: border-box;
+      }
+      body.dashboard-fullscreen #dashboardTableScroller tbody td {
+        display: grid; grid-template-columns: minmax(105px, 38%) minmax(0, 1fr);
+        gap: 8px; align-items: start; width: 100%; padding: 6px 2px !important;
+        border-bottom: 1px solid #fff1f2; white-space: normal; overflow-wrap: anywhere;
+        text-align: left; font-size: 12px; line-height: 1.4;
+      }
+      body.dashboard-fullscreen #dashboardTableScroller tbody td:last-child { border-bottom: 0; }
+      body.dashboard-fullscreen #dashboardTableScroller tbody td::before {
+        content: attr(data-label); color: #94a3b8; font-size: 10px; font-weight: 800;
+        text-transform: uppercase; letter-spacing: .03em;
+      }
+      body.dashboard-fullscreen #dashboardTableScroller tbody td:nth-child(1),
+      body.dashboard-fullscreen #dashboardTableScroller tbody td:nth-child(2) {
+        display: inline-flex; width: auto; min-height: 28px; align-items: center; padding: 2px 7px !important;
+        background: #fff1f2; border: 0; border-radius: 8px; margin: 0 5px 7px 0;
+      }
+      body.dashboard-fullscreen #dashboardTableScroller tbody td:nth-child(1)::before { content: 'Pilih'; margin-right: 5px; }
+      body.dashboard-fullscreen #dashboardTableScroller tbody td:nth-child(2)::before { content: 'No.'; margin-right: 5px; }
+      body.dashboard-fullscreen #dashboardTableScroller tbody td:nth-child(15) { display: flex; justify-content: flex-end; }
+      body.dashboard-fullscreen #dashboardTableScroller tbody td:nth-child(15)::before { margin-right: auto; }
+      body.dashboard-fullscreen #dashboardTableScroller tbody td a { min-width: 0; overflow-wrap: anywhere; }
+      body.dashboard-fullscreen #dashboardShownCount { position: sticky; bottom: 0; background: #fffaf6; padding: 8px; }
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: rgba(0,0,0,0.03); }
@@ -774,7 +872,7 @@
       </div>
     </div>
 
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-rose-100/60 mb-5">
+    <div class="mb-4">
       <div class="relative w-full">
         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">
           <i class="fa-solid fa-magnifying-glass"></i>
@@ -784,8 +882,8 @@
       </div>
     </div>
 
-    <div class="bg-white rounded-3xl shadow-sm border border-rose-100/60 overflow-hidden">
-      <div class="overflow-x-auto max-h-[550px]">
+    <div id="dashboardTableWrap" class="w-full overflow-hidden">
+      <div id="dashboardTableScroller" class="overflow-x-auto max-h-[550px]">
         <table class="w-full text-left text-xs">
           <thead class="bg-rose-50/50 text-slate-600 font-extrabold sticky top-0 z-10 border-b border-rose-100 whitespace-nowrap">
             <tr>
@@ -810,6 +908,8 @@
           </thead>
           <tbody id="dashboardTableBody" class="divide-y divide-rose-50"></tbody>
         </table>
+        <div id="dashboardLoadIndicator" class="hidden text-center text-[11px] text-slate-400 font-semibold py-3">Memuat data berikutnya...</div>
+        <div id="dashboardShownCount" class="text-center text-[10px] text-slate-400 py-2"></div>
       </div>
     </div>
 
@@ -889,7 +989,7 @@
   </section>
 
   <!-- ======================================================= -->
-  <!-- 4. HALAMAN UNDIAN: LUCKY DRAW 10 HADIAH (#undian)       -->
+  <!-- 4. HALAMAN UNDIAN: LUCKY DRAW 5 HADIAH (#undian)        -->
   <!-- ======================================================= -->
   <section id="pageUndian" class="hidden slide-up flex-grow flex flex-col justify-between bg-gradient-to-b from-[#fdf4ff] via-[#fffaf6] to-[#faf5ff] text-slate-800 py-6">
     <main class="w-full max-w-7xl mx-auto px-4 flex-grow flex flex-col lg:flex-row gap-6 items-stretch justify-center">
@@ -906,7 +1006,7 @@
           <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-purple-50 border border-purple-200 shadow-sm">
               <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
-              <span class="text-purple-700 font-extrabold" id="currentPrizeLabel">SEDANG MENGUNDI: HADIAH KE-10</span>
+              <span class="text-purple-700 font-extrabold" id="currentPrizeLabel">SEDANG MENGUNDI: HADIAH KE-5</span>
             </div>
             <button type="button" onclick="openRulesModal()" class="btn-active px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-700 text-[11px] font-extrabold flex items-center gap-1.5 shadow-sm transition">
               <i class="fa-solid fa-circle-info text-pink-500"></i> Ketentuan Lucky Draw
@@ -955,7 +1055,7 @@
           </div>
           <div class="clean-draw-card rounded-2xl p-3.5">
             <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Pemenang</span>
-            <div id="statTotalPemenang" class="text-xl sm:text-2xl font-black text-amber-500 mt-0.5">0 / 10</div>
+            <div id="statTotalPemenang" class="text-xl sm:text-2xl font-black text-amber-500 mt-0.5">0 / 5</div>
           </div>
         </div>
       </div>
@@ -965,7 +1065,7 @@
         <div class="clean-draw-card rounded-3xl p-5 flex flex-col h-full shadow-md">
           <div class="flex justify-between items-center pb-3 border-b border-purple-100 mb-3">
             <h3 class="font-extrabold tracking-wide text-xs sm:text-sm text-purple-700 flex items-center gap-2">
-              <i class="fa-solid fa-trophy text-amber-500"></i> DAFTAR PEMENANG (10 HADIAH)
+              <i class="fa-solid fa-trophy text-amber-500"></i> DAFTAR PEMENANG (5 HADIAH)
             </h3>
             <button onclick="clearAllWinners()" class="text-[10px] text-rose-500 hover:text-rose-600 font-bold flex items-center gap-1 transition">
               <i class="fa-solid fa-rotate-left"></i> Reset
@@ -983,7 +1083,7 @@
         <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-pink-500 to-purple-600 text-white mx-auto mb-3 flex items-center justify-center text-2xl shadow-md">
           <i class="fa-solid fa-crown animate-bounce"></i>
         </div>
-        <h4 class="text-xs uppercase tracking-widest text-purple-600 font-black" id="modalPrizeTitle">HADIAH KE-10</h4>
+        <h4 class="text-xs uppercase tracking-widest text-purple-600 font-black" id="modalPrizeTitle">HADIAH KE-5</h4>
         
         <div class="my-4 p-5 rounded-2xl bg-gradient-to-br from-pink-50/50 to-purple-50/50 border border-purple-200/70">
           <div id="modalWinnerNumber" class="text-3xl sm:text-4xl font-black font-mono text-pink-600 tracking-wider">SC-10001</div>
@@ -1028,7 +1128,7 @@
 
           <div class="flex items-start gap-2.5 p-3 rounded-2xl bg-pink-50/50 border border-pink-100">
             <i class="fa-solid fa-gift text-pink-600 mt-0.5 flex-shrink-0"></i>
-            <span>Tersedia <strong>10 hadiah</strong> yang akan diundi secara terpisah, mulai dari <strong>Hadiah ke-10 hingga Hadiah ke-1 (Hadiah Utama)</strong>.</span>
+            <span>Tersedia <strong>5 hadiah</strong> yang akan diundi secara terpisah, mulai dari <strong>Hadiah ke-5 hingga Hadiah ke-1 (Hadiah Utama)</strong>.</span>
           </div>
 
           <div class="flex items-start gap-2.5 p-3 rounded-2xl bg-amber-50/60 border border-amber-200/70">
@@ -1088,13 +1188,17 @@
   </section>
 
   <!-- ================= FOOTER ================= -->
-  <footer class="bg-white/80 border-t border-rose-100/50 text-[10px] text-center py-4 text-slate-400 font-semibold">
+  <footer class="bg-white border-t border-rose-100/50 text-[10px] text-center py-4 text-slate-400 font-semibold">
     <p>&copy; 2026 Surya Cantik. All Rights Reserved. Operational Development.</p>
   </footer>
 
   <!-- ================= JAVASCRIPT LOGIC ================= -->
   <script>
     let allParticipants = [];
+    let dashboardFilteredParticipants = [];
+    let dashboardRenderedCount = 0;
+    const DASHBOARD_PAGE_SIZE = 100;
+    let dashboardScrollHandlerAttached = false;
     let allWinners = [];
     let currentDrawingCandidate = null;
     let isDrawingRunning = false;
@@ -1229,6 +1333,7 @@
 
     function handleHashNavigation() {
       const hash = window.location.hash || '';
+      document.body.classList.toggle('dashboard-fullscreen', hash === '#dashboard');
       hideAllPages();
 
       const navLinks = ['Daftar', 'Sukses', 'Petugas', 'Pengaturan', 'Dashboard', 'Undian'];
@@ -1430,18 +1535,34 @@
       }
       [tgl, bln, thn].forEach(el => {
         el.addEventListener('change', () => {
-          const d = tgl.value, m = bln.value, y = thn.value;
+          const dob = getValidatedDOBFromDropdowns();
           const inputDOB = document.getElementById('inputTanggalLahir');
-          if (d && m && y) {
-            if (inputDOB) inputDOB.value = `${y}-${m}-${d}`;
-            calculateAge(`${y}-${m}-${d}`);
-          } else {
-            if (inputDOB) inputDOB.value = '';
-            const wrapper = document.getElementById('wrapperUsia');
-            if (wrapper) wrapper.classList.add('hidden');
+          const wrapper = document.getElementById('wrapperUsia');
+          if (inputDOB) inputDOB.value = dob || '';
+          if (dob) {
+            calculateAge(dob);
+          } else if (wrapper) {
+            wrapper.classList.add('hidden');
           }
         });
       });
+    }
+
+    // Membentuk dan memvalidasi tanggal lahir dari ketiga dropdown.
+    // Menggunakan UTC agar tanggal tidak bergeser karena zona waktu browser.
+    function getValidatedDOBFromDropdowns() {
+      const day = document.getElementById('selectTanggal')?.value;
+      const month = document.getElementById('selectBulan')?.value;
+      const year = document.getElementById('selectTahun')?.value;
+      if (!day || !month || !year) return '';
+
+      const yyyy = Number(year);
+      const mm = Number(month);
+      const dd = Number(day);
+      const date = new Date(Date.UTC(yyyy, mm - 1, dd));
+      if (date.getUTCFullYear() !== yyyy || date.getUTCMonth() !== mm - 1 || date.getUTCDate() !== dd) return '';
+      if (date.getTime() > Date.now()) return '';
+      return `${year}-${month}-${String(day).padStart(2, '0')}`;
     }
 
     function calculateAge(birthdateStr) {
@@ -1494,6 +1615,20 @@
       const nama = document.getElementById('inputNama').value.trim();
       const whatsapp = document.getElementById('inputWhatsapp').value.trim();
 
+      // Validasi ulang saat submit; jangan hanya mengandalkan hidden input.
+      const tglLahir = getValidatedDOBFromDropdowns();
+      const inputDOB = document.getElementById('inputTanggalLahir');
+      if (!tglLahir) {
+        if (inputDOB) inputDOB.value = '';
+        showNotification(
+          "Tanggal Lahir Belum Valid",
+          "Silakan pilih tanggal, bulan, dan tahun lahir yang lengkap. Pastikan tanggal tersebut benar dan bukan tanggal di masa depan.",
+          "error"
+        );
+        return;
+      }
+      if (inputDOB) inputDOB.value = tglLahir;
+
       if (nama.length < 3) {
         showNotification("Nama Terlampau Pendek", "Silakan masukkan nama lengkap Anda minimal 3 karakter.", "error");
         return;
@@ -1545,7 +1680,6 @@
 
       showLoading(true, "Menyiapkan kupon undian aktif...");
 
-      const tglLahir = document.getElementById('inputTanggalLahir').value;
       const jenisKelamin = document.getElementById('inputJenisKelamin').value;
       const prov = document.getElementById('selectProvinsi').value;
       const kab = document.getElementById('selectKabupaten').value;
@@ -1560,7 +1694,7 @@
         kode_undian: nextCode,
         nama: nama,
         whatsapp: whatsapp,
-        tanggal_lahir: tglLahir || null,
+        tanggal_lahir: tglLahir,
         jenis_kelamin: jenisKelamin,
         provinsi: prov,
         kabupaten: kab,
@@ -1886,9 +2020,22 @@
     async function loadDashboardData() {
       showLoading(true, "Memuat data dashboard dari Supabase...");
       try {
-        const { data, error } = await supabaseClient.from('peserta_event').select('*').order('id', { ascending: false });
-        if (error) throw error;
-        allParticipants = data || [];
+        const pageSize = 1000;
+        let from = 0;
+        let collected = [];
+        while (true) {
+          const { data, error } = await supabaseClient
+            .from('peserta_event')
+            .select('*')
+            .order('id', { ascending: false })
+            .range(from, from + pageSize - 1);
+          if (error) throw error;
+          const batch = data || [];
+          collected = collected.concat(batch);
+          if (batch.length < pageSize) break;
+          from += pageSize;
+        }
+        allParticipants = collected;
         filterDashboardData();
       } catch (err) {
         showNotification("Gagal Dashboard", err.message, "error");
@@ -1922,19 +2069,25 @@
       return `${day}/${month}/${year} ${hours}.${mins}`;
     }
 
-    function renderDashboardTable(dataList) {
+    function renderDashboardTable(dataList, append = false) {
       const tbody = document.getElementById('dashboardTableBody');
       if (!tbody) return;
-      tbody.innerHTML = '';
+      if (!append) {
+        tbody.innerHTML = '';
+        dashboardRenderedCount = 0;
+      }
       const totalCount = document.getElementById('dashboardTotalCount');
       if (totalCount) totalCount.innerText = dataList.length;
 
       if (dataList.length === 0) {
         tbody.innerHTML = `<tr><td colspan="15" class="p-8 text-center text-slate-400 font-medium">Tidak ada data peserta.</td></tr>`;
+        updateDashboardShownCount();
         return;
       }
 
-      dataList.forEach((row, index) => {
+      const startIndex = dashboardRenderedCount;
+      const nextRows = dataList.slice(startIndex, startIndex + DASHBOARD_PAGE_SIZE);
+      nextRows.forEach((row, index) => {
         const isChecked = selectedParticipantIds.has(row.id);
         const waClean = (row.whatsapp || '').replace(/[^0-9]/g, '');
         const waLink = waClean.startsWith('0') ? '62' + waClean.slice(1) : waClean;
@@ -1944,27 +2097,27 @@
         const tr = document.createElement('tr');
         tr.className = "hover:bg-rose-50/20 transition-colors";
         tr.innerHTML = `
-          <td class="p-3 text-center">
+          <td class="p-3 text-center" data-label="Pilih">
             <input type="checkbox" value="${row.id}" ${isChecked ? 'checked' : ''} onchange="toggleSelectRow(${row.id}, this)" class="w-4 h-4 accent-rose-500 rounded">
           </td>
-          <td class="p-3 text-center font-bold text-slate-400">${index + 1}</td>
-          <td class="p-3 whitespace-nowrap text-slate-500">${formatDate(row.created_at, true)}</td>
-          <td class="p-3 whitespace-nowrap font-bold text-slate-800 uppercase">${row.nama || '-'}</td>
-          <td class="p-3 whitespace-nowrap">
+          <td class="p-3 text-center font-bold text-slate-400" data-label="No.">${startIndex + index + 1}</td>
+          <td class="p-3 whitespace-nowrap text-slate-500" data-label="Tanggal Daftar">${formatDate(row.created_at, true)}</td>
+          <td class="p-3 whitespace-nowrap font-bold text-slate-800 uppercase" data-label="Nama Pelanggan">${row.nama || '-'}</td>
+          <td class="p-3 whitespace-nowrap" data-label="WhatsApp">
             <a href="https://wa.me/${waLink}" target="_blank" class="text-emerald-600 hover:underline font-bold flex items-center gap-1">
               ${row.whatsapp || '-'} <i class="fa-brands fa-whatsapp text-sm"></i>
             </a>
           </td>
-          <td class="p-3 whitespace-nowrap text-slate-600">${formatDate(row.tanggal_lahir, false)}</td>
-          <td class="p-3 whitespace-nowrap text-slate-600">${row.jenis_kelamin || '-'}</td>
-          <td class="p-3 whitespace-nowrap text-slate-600">${row.provinsi || '-'}</td>
-          <td class="p-3 whitespace-nowrap text-slate-600">${row.kabupaten || '-'}</td>
-          <td class="p-3 whitespace-nowrap text-slate-600">${row.kecamatan || '-'}</td>
-          <td class="p-3 whitespace-nowrap text-slate-600">${row.desa || '-'}</td>
-          <td class="p-3 whitespace-nowrap font-mono font-black text-rose-600">${row.kode_undian || '-'}</td>
-          <td class="p-3 whitespace-nowrap">${statusBadge}</td>
-          <td class="p-3 whitespace-nowrap text-slate-500 font-mono text-[11px]">${row.waktu_aktivasi ? formatActivationTime(row.waktu_aktivasi) : '-'}</td>
-          <td class="p-3 text-center whitespace-nowrap">
+          <td class="p-3 whitespace-nowrap text-slate-600" data-label="Tgl Lahir">${formatDate(row.tanggal_lahir, false)}</td>
+          <td class="p-3 whitespace-nowrap text-slate-600" data-label="Gender">${row.jenis_kelamin || '-'}</td>
+          <td class="p-3 whitespace-nowrap text-slate-600" data-label="Provinsi">${row.provinsi || '-'}</td>
+          <td class="p-3 whitespace-nowrap text-slate-600" data-label="Kabupaten/Kota">${row.kabupaten || '-'}</td>
+          <td class="p-3 whitespace-nowrap text-slate-600" data-label="Kecamatan">${row.kecamatan || '-'}</td>
+          <td class="p-3 whitespace-nowrap text-slate-600" data-label="Desa/Kelurahan">${row.desa || '-'}</td>
+          <td class="p-3 whitespace-nowrap font-mono font-black text-rose-600" data-label="Nomor Undian">${row.kode_undian || '-'}</td>
+          <td class="p-3 whitespace-nowrap" data-label="Status Kupon">${statusBadge}</td>
+          <td class="p-3 whitespace-nowrap text-slate-500 font-mono text-[11px]" data-label="Waktu Aktivasi">${row.waktu_aktivasi ? formatActivationTime(row.waktu_aktivasi) : '-'}</td>
+          <td class="p-3 text-center whitespace-nowrap" data-label="Aksi">
             <div class="flex items-center justify-center gap-2">
               <button onclick="openEditModal(${row.id})" class="text-amber-500 hover:text-amber-600 p-1" title="Edit Peserta">
                 <i class="fa-solid fa-pen-to-square"></i>
@@ -1977,7 +2130,30 @@
         `;
         tbody.appendChild(tr);
       });
+      dashboardRenderedCount += nextRows.length;
       updateSelectedCount();
+      updateDashboardShownCount();
+    }
+
+    function updateDashboardShownCount() {
+      const el = document.getElementById('dashboardShownCount');
+      if (el) el.textContent = `Menampilkan ${Math.min(dashboardRenderedCount, dashboardFilteredParticipants.length)} dari ${dashboardFilteredParticipants.length} peserta`;
+    }
+
+    function loadMoreDashboardRows() {
+      if (dashboardRenderedCount >= dashboardFilteredParticipants.length) return;
+      renderDashboardTable(dashboardFilteredParticipants, true);
+    }
+
+    function attachDashboardInfiniteScroll() {
+      const scroller = document.getElementById('dashboardTableScroller');
+      if (!scroller || dashboardScrollHandlerAttached) return;
+      scroller.addEventListener('scroll', () => {
+        if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 120) {
+          loadMoreDashboardRows();
+        }
+      }, { passive: true });
+      dashboardScrollHandlerAttached = true;
     }
 
     function filterDashboardData() {
@@ -1994,7 +2170,11 @@
         return matchQuery;
       });
 
-      renderDashboardTable(filtered);
+      dashboardFilteredParticipants = filtered;
+      renderDashboardTable(dashboardFilteredParticipants);
+      const scroller = document.getElementById('dashboardTableScroller');
+      if (scroller) scroller.scrollTop = 0;
+      attachDashboardInfiniteScroll();
     }
 
     function toggleSelectAll(masterCb) {
@@ -2414,7 +2594,7 @@
 
     function getNextPrizeIndex() {
       const existingPrizes = new Set(allWinners.map(w => w.hadiah_ke));
-      for (let i = 10; i >= 1; i--) {
+      for (let i = 5; i >= 1; i--) {
         if (!existingPrizes.has(i)) return i;
       }
       return null;
@@ -2429,7 +2609,7 @@
       const elBelumAktif = document.getElementById('statBelumAktif');
       if (elBelumAktif) elBelumAktif.innerText = belumAktif;
       document.getElementById('statSisaKandidat').innerText = candidates.length;
-      document.getElementById('statTotalPemenang').innerText = `${allWinners.length} / 10`;
+      document.getElementById('statTotalPemenang').innerText = `${allWinners.length} / 5`;
 
       const nextPrize = getNextPrizeIndex();
       const prizeLabel = document.getElementById('currentPrizeLabel');
@@ -2441,7 +2621,7 @@
             prizeLabel.innerText = `SEDANG MENGUNDI: HADIAH KE-${nextPrize}`;
           }
         } else {
-          prizeLabel.innerText = `SEMUA 10 HADIAH SELESAI DIUNDI! 🎉`;
+          prizeLabel.innerText = `SEMUA 5 HADIAH SELESAI DIUNDI! 🎉`;
         }
       }
     }
@@ -2451,7 +2631,7 @@
       getAudioContext();
 
       const nextPrize = getNextPrizeIndex();
-      if (nextPrize === null) return showNotification("Selesai", "Seluruh 10 hadiah telah diundi!", "info");
+      if (nextPrize === null) return showNotification("Selesai", "Seluruh 5 hadiah telah diundi!", "info");
 
       const candidates = getActiveCandidates();
       if (candidates.length === 0) {
@@ -2597,13 +2777,13 @@
           <div class="h-44 flex flex-col items-center justify-center text-center text-slate-400">
             <i class="fa-solid fa-gift text-2xl text-purple-300 mb-2"></i>
             <p class="font-bold text-slate-500">Belum Ada Pemenang</p>
-            <p class="text-[10px] text-slate-400">Tekan 'Mulai Undian' untuk mengundi Hadiah ke-10</p>
+            <p class="text-[10px] text-slate-400">Tekan 'Mulai Undian' untuk mengundi Hadiah ke-5</p>
           </div>
         `;
         return;
       }
 
-      // Urutan naik: Hadiah ke-10 di paling bawah
+      // Urutan naik: Hadiah ke-5 di paling bawah
       allWinners.sort((a, b) => (Number(a.hadiah_ke) || 0) - (Number(b.hadiah_ke) || 0));
 
       allWinners.forEach(w => {
@@ -2656,7 +2836,7 @@
     function clearAllWinners() {
       showConfirmDialog(
         "Reset Seluruh Pemenang",
-        "Hapus semua daftar pemenang? Semua 10 hadiah akan diundi ulang.",
+        "Hapus semua daftar pemenang? Semua 5 hadiah akan diundi ulang.",
         async () => {
           showLoading(true, "Mereset data pemenang...");
           try {
