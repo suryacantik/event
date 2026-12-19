@@ -407,18 +407,18 @@
 
         <!-- Persetujuan Informasi Event/Promo -->
         <div class="space-y-2 p-4 rounded-2xl border border-rose-100 bg-rose-50/30">
-          <p class="text-[11px] font-bold text-slate-700 leading-relaxed">Apakah bersedia mendapat informasi event/promo dari Surya Cantik? <span class="text-rose-500">*</span></p>
+          <p class="text-[11px] font-bold text-slate-700 leading-relaxed">Apakah bersedia menerima informasi promo, event dan penawaran spesial dari Surya Cantik? <span class="text-rose-500">*</span></p>
           <div class="grid grid-cols-2 gap-2">
             <label class="flex items-center gap-2 p-3 rounded-xl border border-rose-100 bg-white cursor-pointer text-xs font-semibold text-slate-700">
-              <input type="radio" name="persetujuanInfoPromo" value="Bersedia" required class="w-4 h-4 accent-rose-500">
-              Bersedia
+              <input type="radio" name="persetujuanInfoPromo" value="Ya, saya bersedia" required class="w-4 h-4 accent-rose-500">
+              Ya, saya bersedia
             </label>
             <label class="flex items-center gap-2 p-3 rounded-xl border border-rose-100 bg-white cursor-pointer text-xs font-semibold text-slate-700">
-              <input type="radio" name="persetujuanInfoPromo" value="Tidak bersedia" required class="w-4 h-4 accent-rose-500">
-              Tidak bersedia
+              <input type="radio" name="persetujuanInfoPromo" value="Tidak, Terima kasih" required class="w-4 h-4 accent-rose-500">
+              Tidak, Terima kasih
             </label>
           </div>
-          <p class="text-[10px] text-slate-400">Pilihan ini digunakan untuk menentukan apakah Surya Cantik dapat mengirimkan informasi event dan promo kepada Anda.</p>
+          <p class="text-[10px] text-slate-400">kami akan mengirimkan informasi promo terbaru, event menarik, dan penawaran spesial dari Surya Cantik ke nomor WhatsApp Anda.</p>
         </div>
 
         <!-- Usia Otomatis -->
@@ -587,7 +587,7 @@
         <div class="space-y-1.5 text-slate-700 font-bold pl-1 bg-white/80 p-3 rounded-xl border border-rose-100">
           <div class="flex items-center gap-2">
             <span class="w-6 text-center text-rose-500"><i class="fa-solid fa-calendar-days"></i></span>
-            <span>Minggu, 27 Desember 2026</span>
+            <span>Minggu, 11 Oktober 2026</span>
           </div>
           <div class="flex items-center gap-2">
             <span class="w-6 text-center text-rose-500"><i class="fa-solid fa-clock"></i></span>
@@ -687,7 +687,7 @@
         <div class="space-y-1.5 text-slate-700 font-bold pl-1 bg-white/80 p-3 rounded-xl border border-rose-100">
           <div class="flex items-center gap-2">
             <span class="w-6 text-center text-rose-500"><i class="fa-solid fa-calendar-days"></i></span>
-            <span>Minggu, 27 Desember 2026</span>
+            <span>Minggu, 11 Oktober 2026</span>
           </div>
           <div class="flex items-center gap-2">
             <span class="w-6 text-center text-rose-500"><i class="fa-solid fa-clock"></i></span>
@@ -1633,7 +1633,7 @@
       const whatsapp = document.getElementById('inputWhatsapp').value.trim();
       const consentInput = document.querySelector('input[name="persetujuanInfoPromo"]:checked');
       if (!consentInput) {
-        showNotification("Pilihan Belum Diisi", "Silakan pilih apakah Anda bersedia menerima informasi event/promo dari Surya Cantik.", "error");
+        showNotification("Pilihan Belum Diisi", "Silakan pilih apakah Anda bersedia menerima informasi promo, event, dan penawaran spesial dari Surya Cantik.", "error");
         return;
       }
       const persetujuanInfoPromo = consentInput.value;
