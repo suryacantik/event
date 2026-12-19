@@ -156,8 +156,8 @@
       }
       body.dashboard-fullscreen #dashboardTableScroller tbody td:nth-child(1)::before { content: 'Pilih'; margin-right: 5px; }
       body.dashboard-fullscreen #dashboardTableScroller tbody td:nth-child(2)::before { content: 'No.'; margin-right: 5px; }
-      body.dashboard-fullscreen #dashboardTableScroller tbody td:nth-child(15) { display: flex; justify-content: flex-end; }
-      body.dashboard-fullscreen #dashboardTableScroller tbody td:nth-child(15)::before { margin-right: auto; }
+      body.dashboard-fullscreen #dashboardTableScroller tbody td:nth-child(16) { display: flex; justify-content: flex-end; }
+      body.dashboard-fullscreen #dashboardTableScroller tbody td:nth-child(16)::before { margin-right: auto; }
       body.dashboard-fullscreen #dashboardTableScroller tbody td a { min-width: 0; overflow-wrap: anywhere; }
       body.dashboard-fullscreen #dashboardShownCount { position: sticky; bottom: 0; background: #fffaf6; padding: 8px; }
     }
@@ -405,6 +405,22 @@
           <input type="hidden" id="inputTanggalLahir">
         </div>
 
+        <!-- Persetujuan Informasi Event/Promo -->
+        <div class="space-y-2 p-4 rounded-2xl border border-rose-100 bg-rose-50/30">
+          <p class="text-[11px] font-bold text-slate-700 leading-relaxed">Apakah bersedia mendapat informasi event/promo dari Surya Cantik? <span class="text-rose-500">*</span></p>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-3 rounded-xl border border-rose-100 bg-white cursor-pointer text-xs font-semibold text-slate-700">
+              <input type="radio" name="persetujuanInfoPromo" value="Bersedia" required class="w-4 h-4 accent-rose-500">
+              Bersedia
+            </label>
+            <label class="flex items-center gap-2 p-3 rounded-xl border border-rose-100 bg-white cursor-pointer text-xs font-semibold text-slate-700">
+              <input type="radio" name="persetujuanInfoPromo" value="Tidak bersedia" required class="w-4 h-4 accent-rose-500">
+              Tidak bersedia
+            </label>
+          </div>
+          <p class="text-[10px] text-slate-400">Pilihan ini digunakan untuk menentukan apakah Surya Cantik dapat mengirimkan informasi event dan promo kepada Anda.</p>
+        </div>
+
         <!-- Usia Otomatis -->
         <div id="wrapperUsia" class="hidden bg-rose-50/50 p-3 rounded-2xl border border-rose-100 flex justify-between items-center text-xs">
           <span class="text-slate-500 font-bold"><i class="fa-solid fa-clock-rotate-left mr-1 text-rose-500"></i> Usia Anda:</span>
@@ -571,7 +587,7 @@
         <div class="space-y-1.5 text-slate-700 font-bold pl-1 bg-white/80 p-3 rounded-xl border border-rose-100">
           <div class="flex items-center gap-2">
             <span class="w-6 text-center text-rose-500"><i class="fa-solid fa-calendar-days"></i></span>
-            <span>Minggu, 11 Oktober 2026</span>
+            <span>Minggu, 27 Desember 2026</span>
           </div>
           <div class="flex items-center gap-2">
             <span class="w-6 text-center text-rose-500"><i class="fa-solid fa-clock"></i></span>
@@ -902,6 +918,7 @@
               <th class="p-3">Desa/Kelurahan</th>
               <th class="p-3">Nomor Undian</th>
               <th class="p-3">Status Kupon</th>
+              <th class="p-3">Info Event/Promo</th>
               <th class="p-3">Waktu Aktivasi</th>
               <th class="p-3 text-center">Aksi</th>
             </tr>
@@ -1614,6 +1631,12 @@
 
       const nama = document.getElementById('inputNama').value.trim();
       const whatsapp = document.getElementById('inputWhatsapp').value.trim();
+      const consentInput = document.querySelector('input[name="persetujuanInfoPromo"]:checked');
+      if (!consentInput) {
+        showNotification("Pilihan Belum Diisi", "Silakan pilih apakah Anda bersedia menerima informasi event/promo dari Surya Cantik.", "error");
+        return;
+      }
+      const persetujuanInfoPromo = consentInput.value;
 
       // Validasi ulang saat submit; jangan hanya mengandalkan hidden input.
       const tglLahir = getValidatedDOBFromDropdowns();
@@ -1695,6 +1718,7 @@
         nama: nama,
         whatsapp: whatsapp,
         tanggal_lahir: tglLahir,
+        persetujuan_info_promo: persetujuanInfoPromo,
         jenis_kelamin: jenisKelamin,
         provinsi: prov,
         kabupaten: kab,
@@ -2080,7 +2104,7 @@
       if (totalCount) totalCount.innerText = dataList.length;
 
       if (dataList.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="15" class="p-8 text-center text-slate-400 font-medium">Tidak ada data peserta.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="16" class="p-8 text-center text-slate-400 font-medium">Tidak ada data peserta.</td></tr>`;
         updateDashboardShownCount();
         return;
       }
@@ -2116,6 +2140,7 @@
           <td class="p-3 whitespace-nowrap text-slate-600" data-label="Desa/Kelurahan">${row.desa || '-'}</td>
           <td class="p-3 whitespace-nowrap font-mono font-black text-rose-600" data-label="Nomor Undian">${row.kode_undian || '-'}</td>
           <td class="p-3 whitespace-nowrap" data-label="Status Kupon">${statusBadge}</td>
+          <td class="p-3 whitespace-nowrap" data-label="Info Event/Promo">${row.persetujuan_info_promo || 'Belum menjawab'}</td>
           <td class="p-3 whitespace-nowrap text-slate-500 font-mono text-[11px]" data-label="Waktu Aktivasi">${row.waktu_aktivasi ? formatActivationTime(row.waktu_aktivasi) : '-'}</td>
           <td class="p-3 text-center whitespace-nowrap" data-label="Aksi">
             <div class="flex items-center justify-center gap-2">
@@ -2396,6 +2421,7 @@
         "Desa/Kelurahan": p.desa || '-',
         "Nomor Undian": p.kode_undian,
         "Status Kupon": "AKTIF",
+        "Info Event/Promo": p.persetujuan_info_promo || 'Belum menjawab',
         "Waktu Aktivasi": p.waktu_aktivasi ? formatActivationTime(p.waktu_aktivasi) : '-'
       }));
 
@@ -2505,6 +2531,7 @@
               nama: String(nama).trim(),
               whatsapp: wa.trim(),
               tanggal_lahir: parseExcelDate(item['Tanggal Lahir']),
+              persetujuan_info_promo: item['Info Event/Promo'] || 'Belum menjawab',
               jenis_kelamin: item['Jenis Kelamin'] || 'Perempuan',
               provinsi: item['Provinsi'] || '-',
               kabupaten: item['Kabupaten/Kota'] || '-',
