@@ -587,11 +587,11 @@
         <div class="space-y-1.5 text-slate-700 font-bold pl-1 bg-white/80 p-3 rounded-xl border border-rose-100">
           <div class="flex items-center gap-2">
             <span class="w-6 text-center text-rose-500"><i class="fa-solid fa-calendar-days"></i></span>
-            <span>Minggu, 27 Desember 2026</span>
+            <span>Minggu, 11 Oktober 2026</span>
           </div>
           <div class="flex items-center gap-2">
             <span class="w-6 text-center text-rose-500"><i class="fa-solid fa-clock"></i></span>
-            <span>Pukul 14.00 WIB – selesai</span>
+            <span>Pukul 17.00 WIB – selesai</span>
           </div>
           <div class="flex items-center gap-2">
             <span class="w-6 text-center text-rose-500"><i class="fa-solid fa-location-dot"></i></span>
@@ -687,11 +687,11 @@
         <div class="space-y-1.5 text-slate-700 font-bold pl-1 bg-white/80 p-3 rounded-xl border border-rose-100">
           <div class="flex items-center gap-2">
             <span class="w-6 text-center text-rose-500"><i class="fa-solid fa-calendar-days"></i></span>
-            <span>Minggu, 27 Desember 2026</span>
+            <span>Minggu, 11 Oktober 2026</span>
           </div>
           <div class="flex items-center gap-2">
             <span class="w-6 text-center text-rose-500"><i class="fa-solid fa-clock"></i></span>
-            <span>Pukul 14.00 WIB – selesai</span>
+            <span>Pukul 17.00 WIB – selesai</span>
           </div>
           <div class="flex items-center gap-2">
             <span class="w-6 text-center text-rose-500"><i class="fa-solid fa-location-dot"></i></span>
@@ -1245,6 +1245,7 @@
     let activeConfirmCallback = null;
     let allDiscardedCodes = new Set(JSON.parse(localStorage.getItem('stk_discarded_codes') || '[]'));
     let allDiscardedWhatsapps = new Set(JSON.parse(localStorage.getItem('stk_discarded_whatsapps') || '[]'));
+    let allSkippedDrawDates = new Set(JSON.parse(localStorage.getItem('stk_skipped_draw_dates') || '[]'));
 
     let localVerificationStatus = {
       ig_stk: false,
@@ -2685,11 +2686,54 @@
     }
 
     function getNextPrizeIndex() {
-      const existingPrizes = new Set(allWinners.map(w => w.hadiah_ke));
+      const existingPrizes = new Set(allWinners.map(w => Number(w.hadiah_ke)));
       for (let i = 5; i >= 1; i--) {
         if (!existingPrizes.has(i)) return i;
       }
       return null;
+    }
+
+    // Prioritas undian: maksimal 1 pemenang sah dari setiap tanggal pendaftaran.
+    // Jika seluruh tanggal sudah mencapai kuota, putaran berikutnya kembali ke
+    // tanggal paling awal yang masih memiliki kandidat. Total hadiah tetap 5.
+    function getPriorityDrawPool(candidates) {
+      const dateKey = value => {
+        if (!value) return 'Tanggal tidak diketahui';
+        const d = new Date(value);
+        if (Number.isNaN(d.getTime())) return 'Tanggal tidak diketahui';
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      };
+
+      const groups = new Map();
+      candidates.forEach(candidate => {
+        const key = dateKey(candidate.created_at);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(candidate);
+      });
+
+      const datesWithWinner = new Set();
+      allWinners.forEach(winner => {
+        const participant = allParticipants.find(p =>
+          (winner.kode_undian && p.kode_undian === winner.kode_undian) ||
+          (winner.whatsapp && p.whatsapp === winner.whatsapp)
+        );
+        if (participant) datesWithWinner.add(dateKey(participant.created_at));
+      });
+
+      const orderedDates = [...groups.keys()].sort((a, b) => {
+        if (a === 'Tanggal tidak diketahui') return 1;
+        if (b === 'Tanggal tidak diketahui') return -1;
+        return a.localeCompare(b);
+      });
+
+      // Hanya satu pemenang sah untuk setiap tanggal. Jika tanggal sudah
+      // menghasilkan pemenang atau sudah dilewati karena hangus, lanjut tanggal berikutnya.
+      for (const key of orderedDates) {
+        if (!datesWithWinner.has(key) && !allSkippedDrawDates.has(key) && groups.get(key).length > 0) {
+          return groups.get(key);
+        }
+      }
+      return [];
     }
 
     function updateLuckyDrawStats() {
@@ -2730,9 +2774,10 @@
         return showNotification("Kandidat Habis", "Tidak ada kandidat kupon yang tersedia untuk diundi.", "error");
       }
 
-      // Saring kandidat pemenang berdasarkan filter internal tanggal petugas jika aktif
-      const filteredPool = candidates.filter(c => isParticipantWithinOfficerDateFilter(c.created_at));
-      const eligiblePool = filteredPool.length > 0 ? filteredPool : candidates;
+      const eligiblePool = getPriorityDrawPool(candidates);
+      if (eligiblePool.length === 0) {
+        return showNotification("Kandidat Habis", "Tidak ada kandidat kupon yang tersedia untuk diundi.", "error");
+      }
 
       isDrawingRunning = true;
       const btn = document.getElementById('btnStartDraw');
@@ -2822,6 +2867,12 @@
         const c = currentDrawingCandidate.candidate;
         if (c.kode_undian) allDiscardedCodes.add(c.kode_undian);
         if (c.whatsapp) allDiscardedWhatsapps.add(c.whatsapp);
+        const drawnDate = c.created_at ? new Date(c.created_at) : null;
+        const drawnDateKey = drawnDate && !Number.isNaN(drawnDate.getTime())
+          ? `${drawnDate.getFullYear()}-${String(drawnDate.getMonth() + 1).padStart(2, '0')}-${String(drawnDate.getDate()).padStart(2, '0')}`
+          : 'Tanggal tidak diketahui';
+        allSkippedDrawDates.add(drawnDateKey);
+        localStorage.setItem('stk_skipped_draw_dates', JSON.stringify([...allSkippedDrawDates]));
         localStorage.setItem('stk_discarded_codes', JSON.stringify([...allDiscardedCodes]));
         localStorage.setItem('stk_discarded_whatsapps', JSON.stringify([...allDiscardedWhatsapps]));
       }
